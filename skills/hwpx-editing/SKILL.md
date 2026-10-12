@@ -47,6 +47,17 @@ to the source** — meaning "if the original opens in 한글, your edit opens to
    which paragraphs carry a hidden `pageBreak`/`columnBreak`. If a heading is split
    from its content or a page/column is blank, **hunt those breaks first** (§6-A) —
    don't reach for `keepWithNext`. Body-paragraph breaks are usually leftover cruft.
+   ⛔ **Breaks live in two places**: the paragraph's `pageBreak` attribute *and* its
+   paraPr's `<hh:breakSetting pageBreakBefore="1">` in `header.xml` — `--breaks` lists
+   both. A paraPr that a docx→hwpx conversion created can carry `pageBreakBefore`; if
+   your build **clones that paraPr** for a new style, every paragraph using the clone
+   starts a new page. **When cloning a paraPr, set `pageBreakBefore="0"`** and put page
+   breaks on paragraphs only. (2026-10-12 T4: an upstream docx builder began writing
+   `pageBreakBefore`; the cloned caption style made each table its own page and pushed
+   every figure caption off its figure, 20→23 pages. Four blind fixes — line spacing,
+   keepWithNext, per-figure breaks, a docx-side skip — were tried before `header.xml`
+   was read. **Layout regressed after an upstream change → diff that change and read
+   the actual paraPr/breakSetting first; don't trial-fix.**)
 2. **Read the matching guide section** in `references/hwpx-guide.md` (map below).
    The XML ids/refs (`charPrIDRef`, `paraPrIDRef`, `borderFillIDRef`, …) differ per
    file — always read them from the actual file, never assume.
