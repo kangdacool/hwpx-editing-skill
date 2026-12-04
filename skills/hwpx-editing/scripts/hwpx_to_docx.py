@@ -14,6 +14,7 @@ render as broken boxes outside 한글) are stripped.
 
 Requires: lxml + python-docx  (pip install python-docx)
 """
+import docx.shared
 import argparse
 import sys
 import zipfile
@@ -89,6 +90,9 @@ def convert(path, out):
     H.ensure_hwpx(path)
     z = zipfile.ZipFile(path)
     doc = docx.Document()
+    for _s in doc.sections:  # A4 (python-docx 기본 서식은 Letter)
+        _s.page_width, _s.page_height = docx.shared.Mm(210), docx.shared.Mm(297)
+        _s.left_margin = _s.right_margin = docx.shared.Inches(0.885)
     last_was_table = False
     for name in H.section_names(z):
         root = H.etree.fromstring(z.read(name))
