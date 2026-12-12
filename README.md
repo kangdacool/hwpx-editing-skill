@@ -186,7 +186,8 @@ Windows(PowerShell): `./install.ps1 claude` (하위 명령 동일).
 
 > `lxml` 필요: `pip install lxml` (Python 3.10 이상).
 >
-> **HWPX 전용** — 구형 `.hwp`(OLE 바이너리)는 한글에서 먼저 **다른 이름으로 저장 → HWPX(.hwpx)**로 변환한 뒤 사용하세요.
+> **편집은 HWPX 전용** — 구형 `.hwp`(OLE 바이너리)를 고치려면 한글에서 먼저 **다른 이름으로 저장 → HWPX(.hwpx)**로 변환하세요.
+> **읽기만이면 변환 없이**: 함께 설치되는 **`hwp5-reading`** 스킬이 한글 없이 `.hwp`의 본문·그림·구조를 뽑습니다(`pip install olefile pillow`). 100 MB짜리 `.hwp`도 몇 초면 됩니다.
 
 ### 사용법
 
@@ -411,7 +412,8 @@ agent install it for you, give it the **[LLM install guide](docs/INSTALL_LLM.md)
 
 > Requires `lxml`: `pip install lxml` (Python 3.10+).
 >
-> **HWPX only** — a legacy `.hwp` (OLE binary) must first be converted in 한글 via **다른 이름으로 저장 → HWPX(.hwpx)**.
+> **Editing is HWPX only** — to edit a legacy `.hwp` (OLE binary), first convert it in 한글 via **다른 이름으로 저장 → HWPX(.hwpx)**.
+> **Just reading? No conversion needed**: the bundled **`hwp5-reading`** skill extracts text, embedded images and structure from `.hwp` without 한글 (`pip install olefile pillow`) — seconds even for 100 MB files.
 
 ### Use it
 

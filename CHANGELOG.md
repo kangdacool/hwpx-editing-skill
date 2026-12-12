@@ -3,6 +3,16 @@
 이 파일은 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 형식을 따르고,
 버전은 [Semantic Versioning](https://semver.org/spec/v2.0.0.html)을 씁니다.
 
+## [0.2.0] — 2026-12-12
+
+### Added
+
+- **`skills/hwp5-reading/` — read legacy `.hwp` (HWP 5.0) without 한글.** Body text, embedded
+  images and document structure come straight out of the OLE container with `olefile` + `zlib`
+  (+ `PIL` for images); no COM, no conversion. Read-only — editing still goes through `.hwpx`.
+- `install.sh` / `install.ps1` install both skills; CI runs a synthetic-byte self-test of the
+  `.hwp` parser core (record headers incl. extended size, control-char widths, surrogate pairs).
+
 ## [0.1.4] — 2026-08-19
 
 ### Added

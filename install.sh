@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install the hwpx-editing skill into an AI agent's skills directory.
+# Install the skills (hwpx-editing, hwp5-reading) into an AI agent's skills directory.
 #
 # Usage:
 #   ./install.sh <agent> [<agent> ...]   copy the skill into each agent's dir
@@ -9,9 +9,9 @@
 # Agents: claude  codex  cursor  gemini  openclaw
 set -euo pipefail
 
-SKILL_NAME="hwpx-editing"
+SKILLS=(hwpx-editing hwp5-reading)
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SRC="$REPO_DIR/skills/$SKILL_NAME"
+SRC="$REPO_DIR/skills/hwpx-editing"
 
 LINK=0
 AGENTS=()
@@ -46,20 +46,23 @@ dest_dir_for() {
 
 for agent in "${AGENTS[@]}"; do
   base="$(dest_dir_for "$agent")"
-  dest="$base/$SKILL_NAME"
   mkdir -p "$base"
-  rm -rf "$dest"
-  if [ "$LINK" -eq 1 ]; then
-    ln -s "$SRC" "$dest"
-    echo "linked  $agent  →  $dest  ->  $SRC"
-  else
-    cp -r "$SRC" "$dest"
-    echo "copied  $agent  →  $dest"
-  fi
+  for SKILL_NAME in "${SKILLS[@]}"; do
+    src="$REPO_DIR/skills/$SKILL_NAME"
+    dest="$base/$SKILL_NAME"
+    rm -rf "$dest"
+    if [ "$LINK" -eq 1 ]; then
+      ln -s "$src" "$dest"
+      echo "linked  $agent  →  $dest  ->  $src"
+    else
+      cp -r "$src" "$dest"
+      echo "copied  $agent  →  $dest"
+    fi
+  done
 done
 
 echo
 echo "Done. Restart your agent (or start a new session)."
-echo "Claude Code: type /skills and look for '$SKILL_NAME'."
-echo "Python dep:  pip install lxml"
+echo "Claude Code: type /skills and look for 'hwpx-editing' and 'hwp5-reading'."
+echo "Python deps: pip install lxml olefile pillow"
 echo "Sanity check: python \"$SRC/scripts/selftest.py\""
